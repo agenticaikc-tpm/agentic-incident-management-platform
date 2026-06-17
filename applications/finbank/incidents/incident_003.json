@@ -1,0 +1,13 @@
+{
+  "incident_id": "INC-FB-003",
+  "title": "Database Replication Lag — Peak Hours",
+  "description": "Lock contention on accounts table during peak transaction hours.",
+  "severity": "P2",
+  "status": "resolved",
+  "application": "finbank",
+  "detected_at": "2025-12-01T15:00:00Z",
+  "resolved_at": "2025-12-01T16:20:00Z",
+  "mttr_minutes": 80,
+  "root_cause": "Aggressive row-level locks on accounts table with long transaction durations.",
+  "resolution": "Optimized transaction isolation levels, reduced lock scope, added monitoring."
+}

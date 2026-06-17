@@ -1,0 +1,13 @@
+{
+  "incident_id": "INC-FB-002",
+  "title": "API Rate Limiting Incident",
+  "description": "Third-party credit check API enforced new rate limits causing transaction failures.",
+  "severity": "P3",
+  "status": "resolved",
+  "application": "finbank",
+  "detected_at": "2025-08-14T10:00:00Z",
+  "resolved_at": "2025-08-14T12:30:00Z",
+  "mttr_minutes": 150,
+  "root_cause": "External credit check API started enforcing rate limits of 100 req/min.",
+  "resolution": "Implemented request queuing and response caching for credit checks."
+}

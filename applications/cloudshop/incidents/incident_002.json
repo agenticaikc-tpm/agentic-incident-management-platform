@@ -1,0 +1,13 @@
+{
+  "incident_id": "INC-CS-002",
+  "title": "Database Connection Pool Exhaustion",
+  "description": "PostgreSQL max connections reached causing new connection requests to be rejected.",
+  "severity": "P2",
+  "status": "resolved",
+  "application": "cloudshop",
+  "detected_at": "2025-11-15T09:30:00Z",
+  "resolved_at": "2025-11-15T10:45:00Z",
+  "mttr_minutes": 75,
+  "root_cause": "Connection leak in Order Service — database cursors not being closed properly in batch processing loop.",
+  "resolution": "Fixed cursor management in order processing code, added connection pool monitoring alerts."
+}

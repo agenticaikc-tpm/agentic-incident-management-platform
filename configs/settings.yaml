@@ -1,0 +1,41 @@
+# Global Platform Settings
+platform:
+  name: "Agentic Incident Platform"
+  version: "1.0.0"
+  environment: "development"
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8001
+  debug: true
+  cors_origins:
+    - "http://localhost:8501"
+    - "http://localhost:3000"
+
+# Frontend Configuration
+frontend:
+  port: 8501
+  theme: "dark"
+
+# Database
+database:
+  url: "sqlite:///./incident_platform.db"
+  echo: false
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Simulated LLM Settings (no external API)
+llm:
+  provider: "simulated"
+  simulated_delay_seconds: 1.5
+  response_style: "detailed"
+
+# RAG Settings
+rag:
+  knowledge_base_path: "rag/knowledge_base"
+  similarity_threshold: 0.7
+  top_k: 5

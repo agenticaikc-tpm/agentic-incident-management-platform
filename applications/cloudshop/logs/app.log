@@ -1,0 +1,27 @@
+2026-06-17T13:25:04.112Z [INFO] [OrderService] Order #ORD-99801 created successfully
+2026-06-17T13:25:05.334Z [INFO] [OrderService] Order #ORD-99802 payment initiated
+2026-06-17T13:25:06.891Z [INFO] [PaymentService] Processing payment for ORD-99802
+2026-06-17T13:25:12.450Z [WARN] [PaymentService] Slow response from payment gateway (4.2s)
+2026-06-17T13:30:01.223Z [WARN] [OrderService] Slow query detected: SELECT * FROM orders WHERE status='pending' (8.5s)
+2026-06-17T13:30:15.891Z [WARN] [OrderService] Slow query detected: SELECT * FROM orders WHERE status='pending' (9.1s)
+2026-06-17T13:35:22.112Z [WARN] [PaymentService] Connection pool utilization at 80%
+2026-06-17T13:38:44.556Z [WARN] [PaymentService] Connection pool utilization at 90%
+2026-06-17T13:40:01.334Z [ERROR] [PaymentService] ConnectionPoolExhaustedException: No available connections in pool (148/150 active)
+2026-06-17T13:40:02.891Z [ERROR] [PaymentService] ConnectionPoolExhaustedException: No available connections in pool (149/150 active)
+2026-06-17T13:40:05.112Z [ERROR] [PaymentService] ConnectionPoolExhaustedException: No available connections in pool (150/150 active)
+2026-06-17T13:42:11.667Z [ERROR] [APIGateway] HTTP 503 Service Unavailable - upstream payment-svc not responding
+2026-06-17T13:42:12.445Z [ERROR] [APIGateway] HTTP 503 Service Unavailable - upstream payment-svc not responding
+2026-06-17T13:45:00.223Z [ERROR] [PaymentService] java.net.SocketTimeoutException: connect timed out after 30000ms
+2026-06-17T13:45:01.891Z [ERROR] [PaymentService] java.net.SocketTimeoutException: connect timed out after 30000ms
+2026-06-17T13:45:03.334Z [ERROR] [PaymentService] java.net.SocketTimeoutException: connect timed out after 30000ms
+2026-06-17T13:48:22.112Z [ERROR] [PaymentService] Payment failed for ORD-99812: Gateway timeout
+2026-06-17T13:48:25.556Z [ERROR] [PaymentService] Payment failed for ORD-99813: Gateway timeout
+2026-06-17T13:50:01.223Z [ERROR] [OrderService] java.lang.OutOfMemoryError: Java heap space
+2026-06-17T13:50:02.891Z [ERROR] [OrderService] java.lang.OutOfMemoryError: Java heap space
+2026-06-17T13:50:05.334Z [FATAL] [OrderService] Service crashed - OOM. Restarting...
+2026-06-17T13:52:00.112Z [INFO] [OrderService] Service restarted successfully
+2026-06-17T13:55:22.445Z [ERROR] [PaymentService] ConnectionPoolExhaustedException: Pool still saturated after restart
+2026-06-17T14:00:01.223Z [ERROR] [APIGateway] Error rate at 45% - circuit breaker triggered
+2026-06-17T14:05:11.667Z [WARN] [PaymentService] Attempting connection pool recovery
+2026-06-17T14:10:22.891Z [ERROR] [OrderService] java.lang.OutOfMemoryError: Java heap space (2nd occurrence)
+2026-06-17T14:15:00.112Z [INFO] [PaymentService] Connection pool partially recovered (120/150 active)

@@ -1,0 +1,89 @@
+# Agent Configuration
+# All agents use simulated responses — no external LLM APIs
+
+agents:
+  incident_commander:
+    enabled: true
+    description: "Central coordinator that synthesizes all agent findings"
+    priority: 1
+    timeout_seconds: 30
+
+  historical_rca_agent:
+    enabled: true
+    description: "RAG-powered search through past incidents"
+    priority: 2
+    timeout_seconds: 20
+    config:
+      top_k_results: 5
+      similarity_threshold: 0.6
+
+  cloudwatch_agent:
+    enabled: true
+    description: "Analyzes application logs for anomalies and errors"
+    priority: 3
+    timeout_seconds: 20
+    config:
+      max_log_lines: 1000
+      error_patterns:
+        - "ERROR"
+        - "FATAL"
+        - "Exception"
+        - "Timeout"
+        - "OutOfMemory"
+
+  db_agent:
+    enabled: true
+    description: "Database health checks and diagnostic queries"
+    priority: 4
+    timeout_seconds: 20
+    config:
+      connection_timeout: 10
+      slow_query_threshold_ms: 5000
+
+  correlation_agent:
+    enabled: true
+    description: "Correlates findings across all agents"
+    priority: 5
+    timeout_seconds: 25
+
+  jira_agent:
+    enabled: true
+    description: "Creates and manages Jira tickets"
+    priority: 6
+    timeout_seconds: 15
+
+  slack_agent:
+    enabled: true
+    description: "Sends Slack notifications and creates channels"
+    priority: 7
+    timeout_seconds: 10
+
+  oncall_agent:
+    enabled: true
+    description: "Identifies and pages on-call engineers"
+    priority: 8
+    timeout_seconds: 10
+
+  meeting_agent:
+    enabled: true
+    description: "Schedules war room meetings"
+    priority: 9
+    timeout_seconds: 15
+
+  mom_agent:
+    enabled: true
+    description: "Generates meeting minutes"
+    priority: 10
+    timeout_seconds: 20
+
+  resolution_agent:
+    enabled: true
+    description: "Proposes resolution and generates post-incident reports"
+    priority: 11
+    timeout_seconds: 30
+
+  application_agent:
+    enabled: true
+    description: "Manages application-specific context"
+    priority: 12
+    timeout_seconds: 10

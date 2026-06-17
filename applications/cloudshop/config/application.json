@@ -1,0 +1,36 @@
+{
+  "app_id": "cloudshop",
+  "name": "CloudShop",
+  "version": "3.2.1",
+  "description": "E-commerce platform handling orders, payments, and inventory management",
+  "environment": "production",
+  "region": "us-east-1",
+  "team": "E-Commerce Platform Team",
+  "oncall": {
+    "primary": "alice.chen@company.com",
+    "secondary": "bob.martinez@company.com",
+    "manager": "frank.lee@company.com"
+  },
+  "services": [
+    {"name": "Order Service", "host": "order-svc.internal", "port": 8080, "health_endpoint": "/health"},
+    {"name": "Payment Service", "host": "payment-svc.internal", "port": 8081, "health_endpoint": "/health"},
+    {"name": "Inventory Service", "host": "inventory-svc.internal", "port": 8082, "health_endpoint": "/health"},
+    {"name": "API Gateway", "host": "api-gw.internal", "port": 443, "health_endpoint": "/status"}
+  ],
+  "database": {
+    "type": "postgresql",
+    "host": "cloudshop-db.internal",
+    "port": 5432,
+    "name": "cloudshop_prod",
+    "max_connections": 150
+  },
+  "logging": {
+    "provider": "cloudwatch",
+    "log_group": "/app/cloudshop/production",
+    "local_path": "applications/cloudshop/logs"
+  },
+  "monitoring": {
+    "dashboard_url": "https://grafana.internal/d/cloudshop",
+    "alert_channels": ["#cloudshop-alerts", "cloudshop-oncall@company.com"]
+  }
+}

@@ -1,0 +1,49 @@
+# Registered Applications
+applications:
+  cloudshop:
+    name: "CloudShop"
+    description: "E-commerce platform — handles orders, payments, and inventory"
+    status: "active"
+    team: "E-Commerce Platform Team"
+    oncall_email: "cloudshop-oncall@company.com"
+    db_type: "postgresql"
+    db_host: "cloudshop-db.internal:5432"
+    log_source: "applications/cloudshop/logs"
+    config_path: "applications/cloudshop/config/application.json"
+    incidents_path: "applications/cloudshop/incidents"
+    sql_path: "applications/cloudshop/sql"
+    log_files:
+      - "app.log"
+      - "payment.log"
+      - "order.log"
+    services:
+      - name: "Order Service"
+        port: 8080
+      - name: "Payment Service"
+        port: 8081
+      - name: "Inventory Service"
+        port: 8082
+
+  finbank:
+    name: "FinBank"
+    description: "Banking platform — fund transfers, accounts, and API gateway"
+    status: "active"
+    team: "Financial Systems Team"
+    oncall_email: "finbank-oncall@company.com"
+    db_type: "mysql"
+    db_host: "finbank-db.internal:3306"
+    log_source: "applications/finbank/logs"
+    config_path: "applications/finbank/config/application.json"
+    incidents_path: "applications/finbank/incidents"
+    sql_path: "applications/finbank/sql"
+    log_files:
+      - "transfer.log"
+      - "account.log"
+      - "api.log"
+    services:
+      - name: "Transfer Service"
+        port: 9080
+      - name: "Account Service"
+        port: 9081
+      - name: "API Gateway"
+        port: 9082

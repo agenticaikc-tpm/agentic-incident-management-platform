@@ -1,0 +1,13 @@
+2026-06-17T13:25:06.891Z [INFO] [PaymentGateway] Payment PAY-44201 processed: $129.99 - VISA ****4242
+2026-06-17T13:25:08.334Z [INFO] [PaymentGateway] Payment PAY-44202 processed: $49.50 - MASTERCARD ****8888
+2026-06-17T13:30:12.112Z [WARN] [PaymentGateway] Slow payment processing: PAY-44215 took 6.2s (threshold: 3s)
+2026-06-17T13:35:22.445Z [WARN] [PaymentGateway] Payment gateway response time degraded: avg 5.8s
+2026-06-17T13:40:01.223Z [ERROR] [PaymentGateway] Payment PAY-44220 FAILED: Connection refused to downstream payment processor
+2026-06-17T13:40:05.891Z [ERROR] [PaymentGateway] Payment PAY-44221 FAILED: Connection pool exhausted
+2026-06-17T13:42:33.112Z [ERROR] [PaymentGateway] Payment PAY-44225 FAILED: Timeout after 30s
+2026-06-17T13:45:01.667Z [ERROR] [PaymentGateway] Payment PAY-44230 FAILED: java.net.SocketTimeoutException
+2026-06-17T13:45:02.445Z [ERROR] [PaymentGateway] Payment PAY-44231 FAILED: java.net.SocketTimeoutException
+2026-06-17T13:48:22.891Z [ERROR] [PaymentGateway] 15 payments failed in last 5 minutes - CRITICAL
+2026-06-17T13:50:00.334Z [ERROR] [PaymentGateway] Payment success rate dropped to 12% (normal: 99.8%)
+2026-06-17T13:55:11.112Z [WARN] [PaymentGateway] Fallback payment processor activated
+2026-06-17T14:00:22.223Z [INFO] [PaymentGateway] Fallback processing: PAY-44250 succeeded via backup gateway

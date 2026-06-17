@@ -1,0 +1,32 @@
+{
+  "app_id": "finbank",
+  "name": "FinBank",
+  "version": "2.8.0",
+  "description": "Banking platform for fund transfers, account management, and API gateway",
+  "environment": "production",
+  "region": "us-west-2",
+  "team": "Financial Systems Team",
+  "oncall": {
+    "primary": "carol.williams@company.com",
+    "secondary": "david.kim@company.com",
+    "manager": "grace.park@company.com"
+  },
+  "services": [
+    {"name": "Transfer Service", "host": "transfer-svc.internal", "port": 9080},
+    {"name": "Account Service", "host": "account-svc.internal", "port": 9081},
+    {"name": "API Gateway", "host": "api-gw-fin.internal", "port": 443}
+  ],
+  "database": {
+    "type": "mysql",
+    "host": "finbank-db.internal",
+    "port": 3306,
+    "name": "finbank_prod",
+    "max_connections": 200,
+    "replicas": ["finbank-read1.internal", "finbank-read2.internal"]
+  },
+  "logging": {
+    "provider": "cloudwatch",
+    "log_group": "/app/finbank/production",
+    "local_path": "applications/finbank/logs"
+  }
+}

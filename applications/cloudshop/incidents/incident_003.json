@@ -1,0 +1,13 @@
+{
+  "incident_id": "INC-CS-003",
+  "title": "Memory Leak in Order Service",
+  "description": "Order Service memory growing unbounded, causing periodic OOM crashes.",
+  "severity": "P2",
+  "status": "resolved",
+  "application": "cloudshop",
+  "detected_at": "2025-09-08T14:00:00Z",
+  "resolved_at": "2025-09-08T16:30:00Z",
+  "mttr_minutes": 150,
+  "root_cause": "Unclosed database cursors accumulating in order processing loop.",
+  "resolution": "Fixed cursor lifecycle management, added memory monitoring and GC tuning."
+}

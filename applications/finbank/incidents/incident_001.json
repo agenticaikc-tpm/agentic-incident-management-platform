@@ -1,0 +1,13 @@
+{
+  "incident_id": "INC-FB-001",
+  "title": "Transaction Processing Delay — Replication Lag",
+  "description": "Large batch audit inserts caused MySQL replication lag exceeding 30 seconds, leading to transaction timeouts and read consistency failures.",
+  "severity": "P1",
+  "status": "resolved",
+  "application": "finbank",
+  "detected_at": "2026-06-17T13:40:00Z",
+  "resolved_at": "2026-06-17T14:15:00Z",
+  "mttr_minutes": 35,
+  "root_cause": "Large batch INSERT INTO audit_log caused replication lag to spike to 32.5 seconds, exceeding the 10-second threshold. This caused read-after-write inconsistencies and transaction timeouts.",
+  "resolution": "Paused batch processing, split into smaller chunks (max 500 rows), resumed processing. Replication recovered within 20 minutes."
+}

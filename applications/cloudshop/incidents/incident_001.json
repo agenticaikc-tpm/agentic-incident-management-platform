@@ -1,0 +1,27 @@
+{
+  "incident_id": "INC-CS-001",
+  "title": "Payment Gateway Timeout — Multiple Payment Failures",
+  "description": "Payment service experiencing connection timeouts to downstream payment gateway. Connection pool exhausted causing cascading failures across order processing.",
+  "severity": "P1",
+  "status": "resolved",
+  "application": "cloudshop",
+  "detected_at": "2026-06-17T13:40:00Z",
+  "resolved_at": "2026-06-17T14:25:00Z",
+  "mttr_minutes": 45,
+  "root_cause": "Connection pool exhaustion in Payment Service due to slow downstream payment gateway API responses. Slow queries on orders table caused additional connection pressure.",
+  "impact": {
+    "users_affected": 12000,
+    "failed_transactions": 89,
+    "revenue_impact_usd": 15600
+  },
+  "resolution": "Increased connection pool from 150 to 300, terminated idle connections, added circuit breaker for payment gateway.",
+  "timeline": [
+    {"time": "13:30", "event": "Slow queries detected on orders table"},
+    {"time": "13:40", "event": "Connection pool reached 98% capacity"},
+    {"time": "13:45", "event": "Payment timeouts began — P1 declared"},
+    {"time": "13:50", "event": "Order Service OOM crash"},
+    {"time": "14:00", "event": "Error rate spiked to 45%"},
+    {"time": "14:10", "event": "Emergency connection pool increase applied"},
+    {"time": "14:25", "event": "Services recovered — incident resolved"}
+  ]
+}

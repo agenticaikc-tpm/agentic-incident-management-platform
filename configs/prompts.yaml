@@ -1,0 +1,139 @@
+# Prompt Templates for Agents
+# These are used to generate simulated responses that mimic LLM output
+
+prompts:
+  incident_commander:
+    system: |
+      You are the Incident Commander AI. Your role is to:
+      1. Analyze all findings from other agents
+      2. Determine the severity level (P1-P4)
+      3. Decide on response actions
+      4. Generate an executive summary
+    analysis_template: |
+      INCIDENT COMMANDER ANALYSIS
+      ===========================
+      Incident: {incident_title}
+      Application: {application_name}
+      
+      SEVERITY ASSESSMENT: {severity}
+      
+      FINDINGS SUMMARY:
+      - Historical RCA: {rca_summary}
+      - Log Analysis: {log_summary}
+      - Database Analysis: {db_summary}
+      - Correlation: {correlation_summary}
+      
+      RECOMMENDED ACTIONS:
+      {actions}
+      
+      EXECUTIVE SUMMARY:
+      {executive_summary}
+
+  historical_rca_agent:
+    system: |
+      You are the Historical RCA Agent. Search through past incidents
+      to find similar patterns and provide context from previous resolutions.
+    analysis_template: |
+      HISTORICAL RCA ANALYSIS
+      =======================
+      Query: {incident_description}
+      
+      SIMILAR PAST INCIDENTS:
+      {similar_incidents}
+      
+      PATTERN ANALYSIS:
+      {pattern_analysis}
+      
+      RECOMMENDED APPROACH:
+      {recommendation}
+
+  cloudwatch_agent:
+    system: |
+      You are the CloudWatch Log Analysis Agent. Analyze application logs
+      to identify error patterns, anomalies, and potential root causes.
+    analysis_template: |
+      LOG ANALYSIS REPORT
+      ===================
+      Application: {application_name}
+      Time Window: {time_window}
+      
+      ERROR SUMMARY:
+      - Total errors: {error_count}
+      - Critical errors: {critical_count}
+      - Error rate: {error_rate}
+      
+      TOP ERROR PATTERNS:
+      {error_patterns}
+      
+      ANOMALY TIMELINE:
+      {anomaly_timeline}
+      
+      POTENTIAL ROOT CAUSES:
+      {root_causes}
+
+  db_agent:
+    system: |
+      You are the Database Health Agent. Check database connectivity,
+      performance, and identify issues like slow queries or connection leaks.
+    analysis_template: |
+      DATABASE HEALTH REPORT
+      ======================
+      Database: {db_type} @ {db_host}
+      
+      HEALTH STATUS: {health_status}
+      
+      METRICS:
+      - Active connections: {active_connections}
+      - Slow queries: {slow_queries}
+      - Replication lag: {replication_lag}
+      - Disk usage: {disk_usage}
+      
+      ISSUES FOUND:
+      {issues}
+      
+      RECOMMENDATIONS:
+      {recommendations}
+
+  correlation_agent:
+    system: |
+      You are the Correlation Agent. Analyze findings from all other agents
+      and identify causal relationships and root cause hypotheses.
+    analysis_template: |
+      CORRELATION ANALYSIS
+      ====================
+      Incident: {incident_title}
+      
+      SIGNAL SOURCES ANALYZED:
+      - Historical patterns: {has_historical}
+      - Log anomalies: {has_logs}
+      - Database issues: {has_db}
+      
+      ROOT CAUSE HYPOTHESES:
+      {hypotheses}
+      
+      CONFIDENCE SCORES:
+      {confidence_scores}
+      
+      UNIFIED TIMELINE:
+      {unified_timeline}
+
+  resolution_agent:
+    system: |
+      You are the Resolution Agent. Propose resolution steps based on
+      the root cause analysis and track resolution progress.
+    analysis_template: |
+      RESOLUTION PLAN
+      ===============
+      Incident: {incident_title}
+      Root Cause: {root_cause}
+      
+      IMMEDIATE ACTIONS:
+      {immediate_actions}
+      
+      RESOLUTION STEPS:
+      {resolution_steps}
+      
+      PREVENTION MEASURES:
+      {prevention_measures}
+      
+      ESTIMATED RESOLUTION TIME: {estimated_time}

@@ -1,0 +1,10 @@
+2026-06-17T13:25:04.112Z [INFO] [OrderProcessor] Order ORD-99801 placed: 3 items, total $189.97
+2026-06-17T13:30:01.223Z [WARN] [OrderProcessor] Order ORD-99805 processing delayed: DB query slow (8.5s)
+2026-06-17T13:35:22.891Z [WARN] [OrderProcessor] Order queue growing: 45 pending orders (normal: <10)
+2026-06-17T13:40:05.112Z [ERROR] [OrderProcessor] Failed to process ORD-99810: Payment service unavailable
+2026-06-17T13:42:33.445Z [ERROR] [OrderProcessor] Failed to process ORD-99812: Payment timeout
+2026-06-17T13:45:01.334Z [ERROR] [OrderProcessor] Order backlog at 120 orders — processing stalled
+2026-06-17T13:50:01.223Z [FATAL] [OrderProcessor] OutOfMemoryError — order processing thread crashed
+2026-06-17T13:52:00.112Z [INFO] [OrderProcessor] Service restarting after OOM crash
+2026-06-17T13:55:22.891Z [WARN] [OrderProcessor] Order backlog at 200+ — recovery in progress
+2026-06-17T14:10:00.334Z [INFO] [OrderProcessor] Order backlog reducing: 150 remaining
